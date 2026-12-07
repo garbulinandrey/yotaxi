@@ -98,6 +98,8 @@ if (!allowRequest()) {
     header('Retry-After: 600');
     respond(429, 'error', 'Слишком много заявок. Попробуйте через 10 минут или позвоните: +7 (927) 883-55-66.');
 }
+define('YOTAXI_MAX_DELIVERY', true);
+require __DIR__ . '/max-delivery.php';
 $relayUrl = setting('RELAY_URL');
 if ($relayUrl !== '') {
     $secret = setting('RELAY_SECRET');

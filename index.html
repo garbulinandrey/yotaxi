@@ -587,8 +587,98 @@
         .mobile-btn { flex: 1; text-align: center; padding: 12px; border-radius: 40px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
         @media (min-width: 768px) { .mobile-nav { display: none; } }
         .text-gradient { background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+		#analyticsNotice {
+    position: fixed;
+    inset: auto auto 24px 24px;
+    z-index: 3000;
+    box-sizing: border-box;
+    width: min(400px, calc(100% - 32px));
+    padding: 22px;
+    color: #f8fafc;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+    font-family: 'Inter', sans-serif;
+}
+
+#analyticsNotice[hidden] {
+    display: none !important;
+}
+
+#analyticsNotice h2 {
+    margin: 0 0 8px;
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#analyticsNotice p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#analyticsNotice a {
+    color: #fbbf24;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#analyticsNotice .analytics-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+#analyticsNotice button {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    background: transparent;
+    color: #f8fafc;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+}
+
+#analyticsNotice #analyticsDecline:hover {
+    background: #334155;
+}
+
+#analyticsNotice #analyticsAccept {
+    color: #111827;
+    background: #f59e0b;
+    border-color: #f59e0b;
+}
+
+#analyticsNotice #analyticsAccept:hover {
+    background: #fbbf24;
+    border-color: #fbbf24;
+}
+
+#analyticsNotice button:focus-visible,
+#analyticsNotice a:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+    #analyticsNotice {
+        left: 16px;
+        bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 18px;
+        border-radius: 18px;
+    }
+}
     </style>
-    <link rel="stylesheet" href="site.css?v=20261110-contacts-2">
+    <link rel="stylesheet" href="assets-v20261110/site.css?v=20261110-contacts-2">
 </head>
 <body>
     <!-- Шапка -->
@@ -865,249 +955,163 @@
     </section>
 
     <!-- Курьеры Яндекс Доставка (существующий блок) -->
-    <section id="courier" class="py-5">
-        <div class="container">
-            <div class="courier-section p-5" data-aos="flip-up">
-                <div class="row align-items-center">
-                    <div class="col-lg-7">
-                        <span class="badge bg-success mb-3">Яндекс Доставка</span>
-                        <h2 class="fw-bold mb-3">Заработок для курьеров</h2>
-                        <p class="text-dim fs-5 mb-4">
-                            Ваш авто не подходит для такси? Или нет стажа? Не беда! <br>
-                            В доставке можно работать на любой машине, а также пешком или на велосипеде.
+    <section id="courier" class="py-5" aria-labelledby="courierTitle">
+    <div class="container">
+        <h2 id="courierTitle" class="fw-bold mb-4">
+            Подключение курьеров в Йошкар-Оле
+        </h2>
+
+        <div class="row g-4 align-items-stretch">
+
+            <!-- Яндекс Доставка -->
+            <div class="col-lg-6 d-flex">
+                <article class="w-100 p-4 p-xl-5 d-flex flex-column"
+                         style="background:linear-gradient(135deg,#1e293b,#162032);
+                                border:1px solid rgba(255,255,255,.08);
+                                border-radius:24px;">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="dostavka.png"
+                             alt=""
+                             width="64" height="64"
+                             loading="lazy"
+                             style="object-fit:contain;border-radius:14px; transform:scale(1.1);">
+                        <div>
+                            <span class="badge bg-success mb-2">
+                                Для курьеров
+                            </span>
+                            <h3 class="h4 fw-bold mb-0">
+                                Яндекс Доставка
+                            </h3>
+                        </div>
+                    </div>
+
+                    <p class="text-dim mb-4">
+                        Доставляйте заказы в удобном для вас формате.
+                        Поможем разобраться с подключением.
+                    </p>
+
+                    <ul class="list-unstyled text-dim mb-4"
+                        style="line-height:1.7;">
+                        <li class="mb-2">
+                            <span class="text-success me-2">✓</span>
+                            Пешком, на велосипеде или автомобиле
+                        </li>
+                        <li class="mb-2">
+                            <span class="text-success me-2">✓</span>
+                            Для пеших и велокурьеров стаж не нужен
+                        </li>
+                        <li>
+                            <span class="text-success me-2">✓</span>
+                            Термокороба в наличии
+                        </li>
+                    </ul>
+
+                    <details class="mb-4">
+                        <summary class="text-warning py-2"
+                                 style="cursor:pointer;">
+                            Подробнее о подключении
+                        </summary>
+                        <p class="text-dim small mt-2 mb-0">
+                            Расскажем о порядке подключения и оформлении.
+                            Документы и условия для выбранного формата
+                            доставки уточнит менеджер.
                         </p>
-                        <div class="row g-3 mb-4">
-                            <div class="col-sm-6"><div class="d-flex align-items-center text-dim"><i class="fas fa-check-circle text-success me-2"></i> Стаж не важен</div></div>
-                            <div class="col-sm-6"><div class="d-flex align-items-center text-dim"><i class="fas fa-check-circle text-success me-2"></i> Любой год авто</div></div>
-                            <div class="col-sm-6"><div class="d-flex align-items-center text-dim"><i class="fas fa-check-circle text-success me-2"></i> Пешком / Вело</div></div>
-                            <div class="col-sm-6"><div class="d-flex align-items-center text-white fw-bold"><i class="fas fa-box text-warning me-2"></i> Термокороба в наличии</div></div>
-                        </div>
-                        <p class="text-dim">Комиссия парка для курьеров — <strong class="text-white">3%</strong>. Вывод средств — отдельно <strong class="text-white">1%</strong>.</p>
-                        <a href="https://t.me/yotaxi" class="btn btn-outline-light rounded-3 px-4" rel="noopener noreferrer" target="_blank">Стать курьером</a>
-                    </div>
-                    <div class="col-lg-5 text-center mt-4 mt-lg-0">
-                        <img src="dostavka.png" alt="Подключение курьеров Яндекс Доставка в Йошкар-Оле: пешком, велосипед, авто" class="img-fluid" style="border:5px solid rgba(255,255,255,0.1);border-radius:16px;" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    </details>
 
-    <!-- ===== НОВЫЙ БЛОК: ЯНДЕКС ЕДА ===== -->
-    <section id="yeda" class="py-5">
-        <div class="container">
-            <div class="yeda-section p-4 p-lg-5" data-aos="fade-up">
-                <!-- Заголовок -->
-                <div class="row align-items-start mb-5">
-                    <div class="col-lg-8">
-                        <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
-                            <img src="yeda-logo.png" alt="Яндекс Еда — официальный партнер" style="height:48px;border-radius:10px;" loading="lazy">
-                            <div class="yeda-badge mb-0">
-                                <i class="fas fa-handshake"></i>
-                                Официальный партнер
-                            </div>
-                        </div>
-                        <h2 class="fw-bold mb-3">Работа курьером <span style="color:#FF6B35;">Яндекс Еда</span></h2>
-                        <p class="text-dim fs-5">
-                            Доставляй еду из ресторанов и зарабатывай от 150 ₽ за заказ. Стаж не нужен,
-                            машина — не обязательна. Мы помогаем с подключением и предоставляем оборудование.
+                    <div class="mt-auto">
+                        <p class="text-dim small mb-3">
+                            Комиссия парка — <strong>3%</strong>.
+                            Вывод средств — <strong>1%</strong>.
                         </p>
+                        <button type="button"
+                                class="btn btn-primary-custom w-100 py-3"
+                                data-bs-toggle="modal"
+                                data-bs-target="#callbackModal"
+                                aria-label="Оставить заявку на подключение к Яндекс Доставке">
+                            Оставить заявку
+                        </button>
                     </div>
-                    <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                        <a href="https://t.me/yotaxi" class="btn-yeda" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-paper-plane me-2"></i>Подключиться
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Способы передвижения -->
-                <div class="mb-5">
-                    <h5 class="fw-bold text-white mb-3">Выберите свой способ работы:</h5>
-                    <div class="row g-3">
-                        <div class="col-6 col-md-3">
-                            <div class="yeda-transport-card">
-                                <div class="icon">🚶</div>
-                                <div class="label">Пешком</div>
-                                <div class="sub">Без вложений</div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="yeda-transport-card">
-                                <div class="icon">🚲</div>
-                                <div class="label">Велосипед</div>
-                                <div class="sub">Быстро и выгодно</div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="yeda-transport-card">
-                                <div class="icon">🛵</div>
-                                <div class="label">Мотоцикл / Самокат</div>
-                                <div class="sub">Максимальный охват</div>
-                            </div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="yeda-transport-card">
-                                <div class="icon">🚗</div>
-                                <div class="label">Автомобиль</div>
-                                <div class="sub">Больше заказов</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row g-4">
-                    <!-- Условия -->
-                    <div class="col-lg-6">
-                        <h5 class="fw-bold text-white mb-3">Требования и условия:</h5>
-                        <div class="yeda-condition-row">
-                            <div class="yeda-condition-icon"><i class="fas fa-user"></i></div>
-                            <div>
-                                <div class="text-white fw-bold">Возраст от 16 лет</div>
-                                <div class="text-dim small">Обязательное условие для подключения</div>
-                            </div>
-                        </div>
-                        <div class="yeda-condition-row">
-                            <div class="yeda-condition-icon"><i class="fas fa-id-card"></i></div>
-                            <div>
-                                <div class="text-white fw-bold">Паспорт РФ</div>
-                                <div class="text-dim small">Или документ, разрешающий работу в России</div>
-                            </div>
-                        </div>
-                        <div class="yeda-condition-row">
-                            <div class="yeda-condition-icon"><i class="fas fa-briefcase"></i></div>
-                            <div>
-                                <div class="text-white fw-bold">Самозанятость</div>
-                                <div class="text-dim small">Помогаем оформить быстро и бесплатно</div>
-                            </div>
-                        </div>
-                        <div class="yeda-condition-row">
-                            <div class="yeda-condition-icon"><i class="fas fa-mobile-alt"></i></div>
-                            <div>
-                                <div class="text-white fw-bold">Смартфон Android / iOS</div>
-                                <div class="text-dim small">Для работы в приложении курьера</div>
-                            </div>
-                        </div>
-                        <div class="yeda-condition-row">
-                            <div class="yeda-condition-icon"><i class="fas fa-car"></i></div>
-                            <div>
-                                <div class="text-white fw-bold">На авто: стаж любой, год любой</div>
-                                <div class="text-dim small">Требования к машине минимальны</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Заработок -->
-                    <div class="col-lg-6">
-                        <h5 class="fw-bold text-white mb-3">Сколько можно заработать:</h5>
-                        <div class="yeda-earnings-block">
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">Комиссия парка</span>
-                                <span class="text-white fw-bold">3%</span>
-                            </div>
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">Вывод средств (отдельно)</span>
-                                <span class="text-white fw-bold">1%</span>
-                            </div>
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">За 1 заказ</span>
-                                <span class="text-white fw-bold">70 – 250 ₽</span>
-                            </div>
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">Пеший курьер — день</span>
-                                <span class="text-white fw-bold">~2 000 – 3 500 ₽</span>
-                            </div>
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">Вело / авто курьер — день</span>
-                                <span style="color:#FF6B35;" class="fw-bold">~3 000 – 5 000 ₽</span>
-                            </div>
-                            <div class="yeda-earn-item">
-                                <span class="text-dim">Тяжёлые заказы (от 10 кг)</span>
-                                <span style="color:#FF6B35;" class="fw-bold">Стоят дороже</span>
-                            </div>
-                            <div class="yeda-earn-item" style="border:none;">
-                                <span class="text-dim fw-bold">В месяц (активная работа)</span>
-                                <span class="fw-bold" style="color:var(--accent);font-size:1.1rem;">до 80 000 – 120 000 ₽</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-3 p-3 rounded-3" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.15);">
-                            <div class="d-flex align-items-center gap-2 text-warning">
-                                <i class="fas fa-bolt"></i>
-                                <span class="fw-bold small">Выплаты ежедневно</span>
-                            </div>
-                            <p class="text-dim small mb-0 mt-1">Деньги на счет на любую карту. Свободный график — работаешь когда удобно.</p>
-                        </div>
-
-                        <div class="mt-3">
-                            <h6 class="text-white fw-bold mb-2">Как подключиться через нас:</h6>
-                            <div class="d-flex align-items-center gap-2 mb-2 text-dim small">
-                                <span class="badge rounded-circle" style="background:var(--accent);color:#000;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">1</span>
-                                Напишите нам в Telegram или позвоните
-                            </div>
-                            <div class="d-flex align-items-center gap-2 mb-2 text-dim small">
-                                <span class="badge rounded-circle" style="background:var(--accent);color:#000;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">2</span>
-                                Регистрация и проверка документов — 15 минут
-                            </div>
-                            <div class="d-flex align-items-center gap-2 mb-2 text-dim small">
-                                <span class="badge rounded-circle" style="background:var(--accent);color:#000;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">3</span>
-                                Получаете доступ к приложению — поехали!
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Нижняя плашка -->
-                <div class="mt-4 pt-4 border-top border-white border-opacity-10 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                    <div class="text-dim small">
-                        <i class="fas fa-info-circle me-1" style="color:#FF6B35;"></i>
-                        Прямой партнер Яндекс Еда. Комиссия парка — 3%, вывод средств — отдельно 1%.
-                    </div>
-                    <div class="d-flex gap-2 flex-wrap">
-                        <a href="https://t.me/yotaxi" class="btn-yeda" target="_blank" rel="noopener noreferrer" style="padding:10px 20px;font-size:0.9rem;">
-                            <i class="fab fa-telegram me-1"></i> Написать в Telegram
-                        </a>
-                        <a href="tel:+79278835566" class="btn btn-outline-light rounded-3 px-4 py-2 fw-bold" style="font-size:0.9rem;">
-                            <i class="fas fa-phone me-1"></i> Позвонить
-                        </a>
-                    </div>
-                </div>
+                </article>
             </div>
+
+            <!-- Яндекс Еда -->
+            <div class="col-lg-6 d-flex">
+                <article id="yeda"
+                         class="w-100 p-4 p-xl-5 d-flex flex-column"
+                         style="background:linear-gradient(135deg,#1e293b,#162032);
+                                border:1px solid rgba(255,255,255,.08);
+                                border-radius:24px;
+                                scroll-margin-top:100px;">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="yeda-logo.png"
+                             alt=""
+                             width="64" height="64"
+                             loading="lazy"
+                             style="object-fit:contain;border-radius:14px;">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">
+                                Для курьеров
+                            </span>
+                            <h3 class="h4 fw-bold mb-0">
+                                Яндекс Еда
+                            </h3>
+                        </div>
+                    </div>
+
+                    <p class="text-dim mb-4">
+                        Доставляйте заказы из ресторанов.
+                        Поможем с подключением и первыми шагами.
+                    </p>
+
+                    <ul class="list-unstyled text-dim mb-4"
+                        style="line-height:1.7;">
+                        <li class="mb-2">
+                            <span class="text-success me-2">✓</span>
+                            Пешком, на велосипеде или автомобиле
+                        </li>
+                        <li class="mb-2">
+                            <span class="text-success me-2">✓</span>
+                            Автомобиль необязателен
+                        </li>
+                        <li>
+                            <span class="text-success me-2">✓</span>
+                            Помощь с подключением и оформлением
+                        </li>
+                    </ul>
+
+                    <details class="mb-4">
+                        <summary class="text-warning py-2"
+                                 style="cursor:pointer;">
+                            Подробнее о подключении
+                        </summary>
+                        <p class="text-dim small mt-2 mb-0">
+                            Подготовьте паспорт и смартфон.
+                            Расскажем об оформлении самозанятости,
+                            порядке подключения и условиях доставки.
+                        </p>
+                    </details>
+
+                    <div class="mt-auto">
+                        <p class="text-dim small mb-3">
+                            Комиссия парка — <strong>3%</strong>.
+                            Вывод средств — <strong>1%</strong>.
+                        </p>
+                        <button type="button"
+                                class="btn btn-primary-custom w-100 py-3"
+                                data-bs-toggle="modal"
+                                data-bs-target="#callbackModal"
+                                aria-label="Оставить заявку на подключение к Яндекс Еде">
+                            Оставить заявку
+                        </button>
+                    </div>
+                </article>
+            </div>
+
         </div>
-    </section>
-    <!-- ===== КОНЕЦ БЛОКА ЯНДЕКС ЕДА ===== -->
-
-    <!-- КАК НАЧАТЬ -->
-    <section class="py-5">
-        <div class="container">
-            <h2 class="fw-bold text-center text-white mb-5" data-aos="fade-up">Всего 4 шага до первой зарплаты</h2>
-            <div class="row g-4 justify-content-center position-relative">
-                <div class="d-none d-lg-block position-absolute top-50 start-0 w-100 border-top border-secondary" style="z-index:0;transform:translateY(-20px);"></div>
-                <div class="col-6 col-lg-3 text-center position-relative z-1" data-aos="fade-up" data-aos-delay="0">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--bg-card);border:2px solid var(--accent);color:var(--accent);font-size:24px;"><i class="fas fa-phone-alt"></i></div>
-                    <h5 class="text-white">Заявка</h5>
-                    <p class="text-dim small px-2">Оставьте заявку на сайте или позвоните нам.</p>
-                </div>
-                <div class="col-6 col-lg-3 text-center position-relative z-1" data-aos="fade-up" data-aos-delay="100">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--bg-card);border:2px solid var(--text-dim);color:white;font-size:24px;"><i class="fas fa-passport"></i></div>
-                    <h5 class="text-white">Проверка</h5>
-                    <p class="text-dim small px-2">Служба безопасности проверит документы за 15 минут.</p>
-                </div>
-                <div class="col-6 col-lg-3 text-center position-relative z-1" data-aos="fade-up" data-aos-delay="200">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--bg-card);border:2px solid var(--text-dim);color:white;font-size:24px;"><i class="fas fa-car"></i></div>
-                    <h5 class="text-white">Выдача авто</h5>
-                    <p class="text-dim small px-2">Приезжаете в офис, подписываем договор и выдаем авто.</p>
-                </div>
-                <div class="col-6 col-lg-3 text-center position-relative z-1" data-aos="fade-up" data-aos-delay="300">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--accent);color:black;font-size:24px;box-shadow:0 0 20px rgba(245,158,11,0.5);"><i class="fas fa-ruble-sign"></i></div>
-                    <h5 class="text-white">Заработок</h5>
-                    <p class="text-dim small px-2">Выходите на линию и получаете деньги уже через 2 часа.</p>
-                </div>
-            </div>
-            <div class="text-center mt-5">
-                <a href="#" data-bs-toggle="modal" data-bs-target="#callbackModal" class="btn btn-primary-custom px-5">Начать работу</a>
-            </div>
-        </div>
-    </section>
+    </div>
+</section>
 
     <!-- Подключение на своем авто -->
     <section id="connect" class="py-5">
@@ -1288,15 +1292,31 @@
                 </div>
             </div>
             <div class="text-center mt-4 pt-3 border-top border-secondary border-opacity-10">
-                <a href="privacy.html" class="text-decoration-none text-dim small" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="consent.html" class="text-decoration-none text-dim small" target="_blank" rel="noopener">Согласие на обработку данных</a> · <button type="button" class="analytics-settings" id="analyticsSettings">Настройки аналитики</button>
+                <a href="assets-v20261110/privacy.html" class="text-decoration-none text-dim small" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="assets-v20261110/consent.html" class="text-decoration-none text-dim small" target="_blank" rel="noopener">Согласие на обработку данных</a> · <button type="button" class="analytics-settings" id="analyticsSettings">Настройки аналитики</button>
             </div>
         </div>
     </footer>
 
-    <div class="analytics-notice" id="analyticsNotice" hidden role="region" aria-label="Настройки аналитики">
-        <p>Разрешить аналитику посещений? Она помогает улучшать сайт. <a href="privacy.html" target="_blank" rel="noopener">Подробнее</a></p>
-        <div><button type="button" id="analyticsDecline">Только необходимые</button><button type="button" id="analyticsAccept">Разрешить аналитику</button></div>
+    <div class="analytics-notice" id="analyticsNotice" hidden
+     role="region" aria-labelledby="analyticsTitle">
+    <h2 id="analyticsTitle">Аналитика сайта</h2>
+
+    <p>
+        С вашего согласия используем cookies для статистики
+        посещений и улучшения сайта.
+        <a href="assets-v20261110/privacy.html"
+           target="_blank" rel="noopener">Подробнее</a>
+    </p>
+
+    <div class="analytics-actions">
+        <button type="button" id="analyticsDecline">
+            Отклонить
+        </button>
+        <button type="button" id="analyticsAccept">
+            Разрешить
+        </button>
     </div>
+	</div>
     <!-- Primary actions stay available without opening a messenger. -->
     <div class="mobile-nav" aria-label="Связаться с автопарком">
         <a href="tel:+79278835566" class="mobile-call"><i class="fas fa-phone" aria-hidden="true"></i><span>Позвонить</span></a>
@@ -1379,7 +1399,7 @@
                         </div>
                         <div class="form-check mb-3">
                             <input type="checkbox" class="form-check-input" id="cb-consent" name="consent" value="2026-11-09" required aria-describedby="cb-consent-error">
-                            <label class="form-check-label small" for="cb-consent">Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</label>
+                            <label class="form-check-label small" for="cb-consent">Даю <a href="assets-v20261110/consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="assets-v20261110/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>.</label>
                             <div id="cb-consent-error" class="invalid-feedback"></div>
                         </div>
                         <button type="submit" id="callbackSubmit" class="btn btn-primary-custom w-100">Жду звонка</button>
@@ -1431,9 +1451,9 @@
             }
         });
     </script>
-    <script src="privacy.js?v=20261109-1" defer></script>
-    <script src="callback.js?v=20261109-mobile-1" defer></script>
-    <script src="mobile.js?v=20261110-mobile-2" defer></script>
-    <script src="vehicle.js?v=20261110-gallery-1" defer></script>
+    <script src="assets-v20261110/privacy.js?v=20261109-1" defer></script>
+    <script src="assets-v20261110/callback.js?v=20261109-mobile-1" defer></script>
+    <script src="assets-v20261110/mobile.js?v=20261110-mobile-2" defer></script>
+    <script src="assets-v20261110/vehicle.js?v=20261110-gallery-1" defer></script>
 </body>
 </html>
