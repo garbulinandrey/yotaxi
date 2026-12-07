@@ -13,9 +13,6 @@
     <link rel="sitemap" type="application/xml" href="https://yotaxi.ru/sitemap.xml">
 
     <!-- ДОБАВЛЕНО: preconnect для ускорения загрузки шрифтов и CDN -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
 
     <!-- Open Graph -->
@@ -396,10 +393,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261110-1">
     <link rel="manifest" href="site.webmanifest?v=20261110-1">
     <!-- Шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="yotaxi-vendor/fonts.css">
+    <link href="yotaxi-vendor/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="yotaxi-vendor/fontawesome/css/all.min.css">
+    <link href="yotaxi-vendor/aos/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
@@ -679,6 +676,8 @@
 }
     </style>
     <link rel="stylesheet" href="assets-v20261110/site.css?v=20261110-contacts-2">
+    <link rel="stylesheet" href="winter-theme.css?v=1">
+    <script src="winter-theme.js?v=1" data-winter-enabled="true" defer></script>
 </head>
 <body>
     <!-- Шапка -->
@@ -1411,8 +1410,8 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="yotaxi-vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="yotaxi-vendor/aos/dist/aos.js"></script>
     <script>
         if (window.AOS) {
             AOS.init({duration:450, once:true, offset:30, disable: () => window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches});

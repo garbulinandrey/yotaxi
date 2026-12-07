@@ -1,0 +1,154 @@
+.winter-toggle {
+    display: inline-grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline: auto 5px;
+    padding: 0;
+    border: 1px solid #7588a457;
+    border-radius: 12px;
+    background: #142033;
+    color: #ced9e9;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.winter-toggle[hidden],
+.winter-snow[hidden] {
+    display: none;
+}
+
+.winter-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.winter-toggle[aria-pressed="true"] {
+    color: #ffe5a5;
+    border-color: #e3b7609c;
+    background: #342a22;
+    box-shadow: inset 0 1px 7px #f5bb4717, 0 0 12px #edb34c23;
+}
+
+.winter-toggle:hover,
+.winter-toggle:focus-visible {
+    color: #fff4d8;
+    border-color: #f4ce7e;
+}
+
+.winter-toggle:focus-visible {
+    outline: 2px solid #fce2a7;
+    outline-offset: 3px;
+}
+
+@media (min-width: 992px) {
+    .winter-toggle {
+        order: 3;
+        margin-inline: 12px 0;
+    }
+
+    /* Fit the existing desktop menu just above its collapse breakpoint. */
+    .navbar:has(.winter-toggle:not([hidden])) .nav-link {
+        margin-inline: clamp(1px, calc((100vw - 990px) / 25), 10px);
+        padding-inline: clamp(.3rem, calc((100vw - 930px) / 25), .5rem);
+    }
+
+    .navbar:has(.winter-toggle:not([hidden])) .navbar-nav a[href^="tel:"] {
+        white-space: nowrap;
+    }
+}
+
+.winter-garland {
+    display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 16px;
+    pointer-events: none;
+}
+
+.winter-active .winter-garland {
+    display: block;
+}
+
+.winter-garland > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #5f7187;
+    stroke-opacity: .8;
+    stroke-width: 1.1px;
+}
+
+.winter-bulb {
+    --bulb-light: #ffe19a;
+    --bulb-edge: #bd793b;
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 40% 40% 55% 55%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 41% 32%, #fff9df, var(--bulb-light) 43%, var(--bulb-edge) 88%);
+    box-shadow: 0 0 5px 1px var(--bulb-light), 0 0 13px var(--bulb-edge);
+    opacity: .78;
+    animation: winter-glow 9s ease-in-out var(--winter-delay) infinite alternate;
+}
+
+.winter-bulb::before {
+    content: "";
+    position: absolute;
+    inset: -1px 1px auto;
+    height: 2px;
+    border-radius: 2px;
+    background: #7d8291;
+}
+
+.winter-bulb[data-tone="white"] { --bulb-light: #dcf0ff; --bulb-edge: #789fc9; }
+.winter-bulb[data-tone="amber"] { --bulb-light: #ffca7b; --bulb-edge: #b4642d; }
+.winter-bulb[data-tone="green"] { --bulb-light: #9ae9c0; --bulb-edge: #33775e; }
+.winter-bulb[data-tone="red"] { --bulb-light: #f2aea8; --bulb-edge: #9c4b50; }
+
+.winter-paused .winter-bulb { animation-play-state: paused; }
+
+@keyframes winter-glow {
+    from { opacity: .58; }
+    to { opacity: 1; }
+}
+
+.winter-snow {
+    position: fixed;
+    z-index: 1010;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+body.modal-open .winter-snow { visibility: hidden; }
+
+.winter-active .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 82% 4%, #91baff35, transparent 47%),
+        radial-gradient(ellipse at 7% 14%, #e3b26120, transparent 39%);
+}
+
+@media (max-width: 599px) {
+    .winter-bulb { width: 6px; height: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .winter-toggle { transition: none; }
+    .winter-bulb { animation: none; }
+    .winter-snow { display: none; }
+}

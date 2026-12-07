@@ -1,13 +1,16 @@
 <?php
 // При открытии напрямую ничего не отправляет.
 if (!defined('YOTAXI_MAX_DELIVERY')) {
+    http_response_code(404);
     header('Content-Type: application/json; charset=utf-8');
-    echo '{"status":"ready"}';
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    echo '{"status":"error"}';
     exit;
 }
 
 if (!isset($name, $phone, $vehicle, $vehicles) || !is_array($vehicles)) {
-    respond(503, 'error', 'Нужно проверить версию обработчика.', [
+    respond(503, 'error', 'Отправка временно недоступна.', [
         'code' => 'max_handler_version'
     ]);
 }
@@ -19,13 +22,13 @@ if (
     !preg_match('/\A[!-~]{10,2048}\z/', $maxToken) ||
     !preg_match('/\A-?[0-9]{1,20}\z/', $maxChatId)
 ) {
-    respond(503, 'error', 'Проверьте настройки MAX в приватном файле.', [
+    respond(503, 'error', 'Отправка временно недоступна.', [
         'code' => 'max_config'
     ]);
 }
 
 if (!function_exists('curl_init')) {
-    respond(503, 'error', 'На хостинге недоступен cURL.', [
+    respond(503, 'error', 'Отправка временно недоступна.', [
         'code' => 'max_curl_missing'
     ]);
 }
@@ -96,9 +99,7 @@ if (
     $maxMid === ''
 ) {
     respond(502, 'error', 'Не удалось подтвердить отправку в MAX.', [
-        'code' => 'max_delivery_failed',
-        'http_code' => $maxHttp,
-        'curl_errno' => $maxErrno
+        'code' => 'max_delivery_failed'
     ]);
 }
 

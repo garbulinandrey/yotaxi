@@ -44,8 +44,8 @@ class ProductionReleaseTests(unittest.TestCase):
             self.assertNotIn('src="callback.js',page)
             self.assertIn("fetch('send-booking.php'",z.read('assets-v20261110/callback.js').decode())
             self.assertFalse(any(name.endswith('.php') or '.env' in name or '.htaccess' in name for name in names))
-            source=(ROOT/'index.html').read_text()
-            self.assertEqual(page[page.index('<body>'):].replace('assets-v20261110/',''),source[source.index('<body>'):])
+            source=(ROOT/'deploy/production/index.html').read_text()
+            self.assertEqual(page[page.index('<body>'):],source[source.index('<body>'):])
             for name in ('robots.txt','sitemap.xml'):
                 self.assertEqual(z.read(name),(ROOT/name).read_bytes())
 
