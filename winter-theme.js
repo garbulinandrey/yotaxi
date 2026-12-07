@@ -10,7 +10,8 @@
     const root = document.documentElement;
     const preferenceKey = 'yotaxi.winter.disabled-season';
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const palette = ['gold', 'white', 'amber', 'green', 'gold', 'red', 'white', 'amber'];
+    const palette = ['gold', 'green', 'white', 'amber', 'gold', 'red', 'white'];
+    const lampAngles = [-12, 6, -4, 12, -7, 4];
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = (name) => document.createElementNS(svgNS, name);
 
@@ -33,7 +34,9 @@
     garland.setAttribute('aria-hidden', 'true');
     const wire = svg('svg');
     const curve = svg('path');
-    wire.append(curve);
+    const curveHighlight = svg('path');
+    curveHighlight.setAttribute('class', 'winter-wire-highlight');
+    wire.append(curve, curveHighlight);
     garland.append(wire);
     navbar.prepend(garland);
 
@@ -70,28 +73,43 @@
         if (!width || width === garlandWidth) return;
         garlandWidth = width;
 
-        const swags = Math.max(2, Math.round(width / 320));
+        const compact = width < 600;
+        const swags = Math.max(2, Math.round(width / 235));
         const span = width / swags;
-        const pitch = width < 600 ? 29 : 36;
-        const sag = 3;
-        const heightAt = (position) => 1 + 4 * sag * position * (1 - position);
-        let cablePath = 'M 0 1';
+        const pitch = compact ? 34 : 45;
+        const sag = compact ? 6 : 9;
+        const anchor = 3;
+        let cablePath = `M 0 ${anchor}`;
+        const clips = [];
         for (let index = 0; index < swags; index++) {
             cablePath += ` q ${span / 2} ${2 * sag} ${span} 0`;
+            const clip = svg('circle');
+            clip.setAttribute('cx', index * span);
+            clip.setAttribute('cy', anchor);
+            clip.setAttribute('r', 1.6);
+            clips.push(clip);
         }
-        wire.setAttribute('viewBox', `0 0 ${width} 16`);
+        wire.setAttribute('viewBox', `0 0 ${width} 34`);
         curve.setAttribute('d', cablePath);
+        curveHighlight.setAttribute('d', cablePath);
+        wire.replaceChildren(curve, curveHighlight, ...clips);
 
         const lamps = [];
         const count = Math.round(width / pitch);
         for (let index = 0; index < count; index++) {
-            const x = (index + 0.5) * width / count;
+            const angle = lampAngles[index % lampAngles.length];
+            const x = (index + 0.5) * width / count + angle / 3;
+            const position = (x % span) / span;
             const bulb = document.createElement('span');
             bulb.className = 'winter-bulb';
             bulb.dataset.tone = palette[index % palette.length];
             bulb.style.left = `${x}px`;
-            bulb.style.top = `${heightAt((x % span) / span)}px`;
+            bulb.style.top = `${anchor + 4 * sag * position * (1 - position)}px`;
+            bulb.style.setProperty('--winter-angle', `${angle}deg`);
             bulb.style.setProperty('--winter-delay', `${-(index * 1.7 % 12)}s`);
+            const glass = document.createElement('span');
+            glass.className = 'winter-glass';
+            bulb.append(glass);
             lamps.push(bulb);
         }
         garland.replaceChildren(wire, ...lamps);
