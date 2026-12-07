@@ -64,16 +64,21 @@
     }
 }
 
+.winter-active .navbar:has(> .winter-garland) {
+    padding-block-start: 36px;
+}
+
 .winter-garland {
     display: none;
     position: absolute;
     inset: 0 0 auto;
-    height: 16px;
+    height: 34px;
     pointer-events: none;
 }
 
 .winter-active .winter-garland {
     display: block;
+    background: linear-gradient(180deg, #030a15b3, transparent);
 }
 
 .winter-garland > svg {
@@ -82,43 +87,81 @@
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: #5f7187;
-    stroke-opacity: .8;
-    stroke-width: 1.1px;
+    stroke: #364153;
+    stroke-width: 2.4px;
+}
+
+.winter-garland .winter-wire-highlight {
+    stroke: #8c95a1;
+    stroke-opacity: .66;
+    stroke-width: .65px;
+    transform: translateY(-.55px);
+}
+
+.winter-garland circle {
+    fill: #aeb3b8;
+    stroke: #485263;
+    stroke-width: .7px;
 }
 
 .winter-bulb {
-    --bulb-light: #ffe19a;
-    --bulb-edge: #bd793b;
+    --bulb-light: #ffd378;
+    --bulb-edge: #a95015;
+    --bulb-glow: #f6aa4266;
     position: absolute;
-    width: 7px;
-    height: 7px;
-    border-radius: 40% 40% 55% 55%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at 41% 32%, #fff9df, var(--bulb-light) 43%, var(--bulb-edge) 88%);
-    box-shadow: 0 0 5px 1px var(--bulb-light), 0 0 13px var(--bulb-edge);
-    opacity: .78;
-    animation: winter-glow 9s ease-in-out var(--winter-delay) infinite alternate;
+    display: grid;
+    justify-items: center;
+    width: 11px;
+    transform: translateX(-50%) rotate(var(--winter-angle));
+    transform-origin: center top;
 }
 
 .winter-bulb::before {
     content: "";
-    position: absolute;
-    inset: -1px 1px auto;
-    height: 2px;
-    border-radius: 2px;
-    background: #7d8291;
+    width: 7px;
+    height: 5px;
+    border-radius: 1.5px 1.5px 1px 1px;
+    background:
+        repeating-linear-gradient(0deg, #1d21276e 0 1px, transparent 1px 2px),
+        linear-gradient(90deg, #34373b, #b7a98b 43%, #4f4a47 85%);
+    box-shadow: 0 1px 0 #1b202a;
+    z-index: 1;
 }
 
-.winter-bulb[data-tone="white"] { --bulb-light: #dcf0ff; --bulb-edge: #789fc9; }
-.winter-bulb[data-tone="amber"] { --bulb-light: #ffca7b; --bulb-edge: #b4642d; }
-.winter-bulb[data-tone="green"] { --bulb-light: #9ae9c0; --bulb-edge: #33775e; }
-.winter-bulb[data-tone="red"] { --bulb-light: #f2aea8; --bulb-edge: #9c4b50; }
+.winter-glass {
+    position: relative;
+    width: 100%;
+    height: 14px;
+    border-radius: 47% 47% 50% 50% / 28% 28% 72% 72%;
+    background:
+        linear-gradient(110deg, #fff6d5a1, transparent 29% 65%, #17102547),
+        radial-gradient(ellipse at 43% 40%, #fff3ca 0, var(--bulb-light) 38%, var(--bulb-edge) 88%);
+    box-shadow: 0 1px 7px 2px var(--bulb-glow), inset 0 -1px 1px #150b1d59;
+    opacity: .92;
+    animation: winter-glow 7s ease-in-out var(--winter-delay) infinite alternate;
+}
 
-.winter-paused .winter-bulb { animation-play-state: paused; }
+.winter-glass::after {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: 21%;
+    width: 22%;
+    height: 44%;
+    border-radius: 100%;
+    background: #fffef2a6;
+    transform: rotate(13deg);
+}
+
+.winter-bulb[data-tone="white"] { --bulb-light: #d9efff; --bulb-edge: #5c80a9; --bulb-glow: #a3d1ff61; }
+.winter-bulb[data-tone="amber"] { --bulb-light: #ffae61; --bulb-edge: #9b3c13; --bulb-glow: #fa864d66; }
+.winter-bulb[data-tone="green"] { --bulb-light: #72e0b9; --bulb-edge: #145c4b; --bulb-glow: #6ee8b361; }
+.winter-bulb[data-tone="red"] { --bulb-light: #fa968d; --bulb-edge: #922b3a; --bulb-glow: #f4797861; }
+
+.winter-paused .winter-glass { animation-play-state: paused; }
 
 @keyframes winter-glow {
-    from { opacity: .58; }
+    from { opacity: .72; }
     to { opacity: 1; }
 }
 
@@ -144,11 +187,14 @@ body.modal-open .winter-snow { visibility: hidden; }
 }
 
 @media (max-width: 599px) {
-    .winter-bulb { width: 6px; height: 7px; }
+    .winter-active .navbar:has(> .winter-garland) { padding-block-start: 30px; }
+    .winter-bulb { width: 9px; }
+    .winter-bulb::before { width: 6px; height: 4px; }
+    .winter-glass { height: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .winter-toggle { transition: none; }
-    .winter-bulb { animation: none; }
+    .winter-glass { animation: none; }
     .winter-snow { display: none; }
 }

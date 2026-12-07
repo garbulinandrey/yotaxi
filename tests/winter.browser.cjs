@@ -49,10 +49,12 @@ async function main() {
                 const menu = box(getComputedStyle(document.querySelector('.navbar-toggler')).display === 'none'
                     ? '.navbar-nav' : '.navbar-toggler');
                 const bulbs = [...document.querySelectorAll('.winter-bulb')];
+                const lamps = bulbs.map(bulb => bulb.querySelector('.winter-glass').getBoundingClientRect());
                 return {
-                    inViewport: document.documentElement.scrollWidth === innerWidth && button.right <= innerWidth,
+                    inViewport: document.documentElement.scrollWidth <= innerWidth && button.right <= innerWidth,
                     sameRow: Math.abs(button.y + button.height / 2 - logo.y - logo.height / 2) < 2,
                     buttonClear: logo.right <= button.left && (menu.right <= button.left || menu.left >= button.right),
+                    shapedLamps: lamps.length > 0 && lamps.every(lamp => lamp.height > lamp.width),
                     bulbsClear: bulbs.length > 0 && bulbs.every(bulb => bulb.getBoundingClientRect().bottom <= Math.min(button.top, logo.top, menu.top)),
                 };
             });
@@ -85,7 +87,7 @@ async function main() {
 
         await page.emulateMedia({ reducedMotion: 'reduce' });
         assert.equal(await page.locator('.winter-snow').isVisible(), false);
-        assert.equal(await page.locator('.winter-bulb').first().evaluate(bulb => getComputedStyle(bulb).animationName), 'none');
+        assert.equal(await page.locator('.winter-glass').first().evaluate(bulb => getComputedStyle(bulb).animationName), 'none');
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.locator('.winter-snow').waitFor();
 
