@@ -23,7 +23,7 @@ const assert = require('node:assert/strict');
         const base = process.env.SITE_URL || 'http://127.0.0.1:8090/';
         await page.goto(base, {waitUntil: 'networkidle'});
         assert.equal(trackers.length, 0, 'optional analytics must not load before permission');
-        await page.getByRole('button', {name: 'Только необходимые', exact: true}).click();
+        await page.locator('#analyticsDecline').click();
         assert.equal(await page.evaluate(() => localStorage.getItem('yotaxi-analytics-v1')), 'deny');
         for (const width of [320, 390, 768, 1024, 1440]) {
             await page.setViewportSize({width, height: 1000});
@@ -47,7 +47,7 @@ const assert = require('node:assert/strict');
         await page.getByRole('button', {name: 'Отправить заявку на бронь', exact: true}).click();
         assert.equal(submissions.length, 0, 'unchecked consent must prevent delivery');
         assert.equal(await page.locator('#cb-consent').getAttribute('aria-invalid'), 'true');
-        for (const file of ['privacy.html', 'consent.html']) {
+        for (const file of ['assets-v20261110/privacy.html', 'assets-v20261110/consent.html']) {
             assert.ok(await page.locator(`#callbackModal a[href="${file}"][target="_blank"]`).count());
             const response = await page.request.get(base + file);
             assert.equal(response.status(), 200);
@@ -80,7 +80,7 @@ const assert = require('node:assert/strict');
         assert.equal(await page.locator('#analyticsNotice').isVisible(), false);
         assert.equal(trackers.length, 0);
         await page.getByRole('button', {name: 'Настройки аналитики', exact: true}).click();
-        await page.getByRole('button', {name: 'Разрешить аналитику', exact: true}).click();
+        await page.locator('#analyticsAccept').click();
         await page.waitForFunction(() => document.querySelector('script[src*="metrika/tag.js"]'));
         assert.equal(await page.evaluate(() => localStorage.getItem('yotaxi-analytics-v1')), 'allow');
         assert.deepEqual(errors, []);

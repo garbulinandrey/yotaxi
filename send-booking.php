@@ -62,6 +62,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, 'error', 'Используйте форму заявки.');
 }
+// Browser forms submit to this origin. Keep support for clients that omit Origin.
+if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') {
+    respond(403, 'error', 'Откройте форму на сайте и повторите попытку.');
+}
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '') {
+    $target = strtolower($_SERVER['HTTP_HOST'] ?? '');
+    if (!preg_match('~\Ahttps?://([^/?#@]+)\z~i', $origin, $matches)
+        || $target === '' || strtolower($matches[1]) !== $target) {
+        respond(403, 'error', 'Откройте форму на сайте и повторите попытку.');
+    }
+}
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) respond(413, 'error', 'Слишком большой запрос.');
 foreach (['name', 'phone', 'website', 'vehicle', 'consent'] as $field) {
     if (isset($_POST[$field]) && !is_string($_POST[$field])) respond(422, 'error', 'Проверьте поля заявки.');
@@ -98,53 +110,6 @@ if (!allowRequest()) {
     header('Retry-After: 600');
     respond(429, 'error', 'Слишком много заявок. Попробуйте через 10 минут или позвоните: +7 (927) 883-55-66.');
 }
-$relayUrl = setting('RELAY_URL');
-if ($relayUrl !== '') {
-    $secret = setting('RELAY_SECRET');
-    $relayIPv4 = setting('RELAY_IPV4');
-    $parts = parse_url($relayUrl);
-    if (!is_array($parts) || ($parts['scheme'] ?? '') !== 'https'
-        || empty($parts['host']) || isset($parts['user']) || isset($parts['pass'])
-        || isset($parts['query']) || isset($parts['fragment'])
-        || (isset($parts['port']) && !in_array($parts['port'], [443, 2053], true))
-        || ($relayIPv4 !== '' && !filter_var($relayIPv4, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE))
-        || !preg_match('/\A[a-f0-9]{64}\z/', $secret) || !function_exists('curl_init')) {
-        respond(503, 'error', 'Отправка временно недоступна. Позвоните: +7 (927) 883-55-66.');
-    }
-    $body = json_encode([
-        'request_id' => bin2hex(random_bytes(16)), 'name' => $name, 'phone' => $phone,
-        'vehicle' => $vehicle, 'consent_version' => $consentVersion
-    ], JSON_UNESCAPED_UNICODE);
-    $stamp = (string) time();
-    $signature = hash_hmac('sha256', $stamp . "\n" . $body, $secret);
-    $ch = curl_init($relayUrl);
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => $body,
-        CURLOPT_HTTPHEADER => [
-            'Content-Type: application/json',
-            'X-Yotaxi-Timestamp: ' . $stamp,
-            'X-Yotaxi-Signature: ' . $signature
-        ],
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT => 5,
-        CURLOPT_TIMEOUT => 15,
-        CURLOPT_FOLLOWLOCATION => false,
-    ]);
-    if ($relayIPv4 !== '') {
-        curl_setopt($ch, CURLOPT_RESOLVE, [
-            $parts['host'] . ':' . ($parts['port'] ?? 443) . ':' . $relayIPv4
-        ]);
-    }
-    $result = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    $response = is_string($result) ? json_decode($result, true) : null;
-    if ($httpCode !== 200 || !is_array($response) || ($response['status'] ?? '') !== 'success'
-        || ($vehicle !== '' && ($response['vehicle'] ?? '') !== $vehicle)) {
-        respond(502, 'error', 'Не удалось подтвердить отправку. Позвоните: +7 (927) 883-55-66.');
-    }
-    respond(200, 'success', 'Спасибо! Заявка принята. Свяжемся с вами в рабочее время.');
-}
-
-respond(503, 'error', 'Отправка временно недоступна. Позвоните: +7 (927) 883-55-66.');
+// MAX is the sole delivery path. An ambiguous result must never be retried through another channel.
+define('YOTAXI_MAX_DELIVERY', true);
+require __DIR__ . '/max-delivery.php';
